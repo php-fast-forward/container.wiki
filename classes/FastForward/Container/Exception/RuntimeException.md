@@ -12,9 +12,6 @@ such as misconfigured extensions or illegal method accessibility.
 * This class is marked as **final** and can't be subclassed
 * This class is a **Final class**
 
-
-
-
 ## Methods
 
 
