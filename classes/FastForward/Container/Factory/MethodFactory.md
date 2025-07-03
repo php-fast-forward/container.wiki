@@ -19,53 +19,6 @@ Arguments MAY be resolved from the container if passed as service identifiers.
 
 
 
-## Properties
-
-
-### arguments
-
-
-
-```php
-private array&lt;int,mixed&gt; $arguments
-```
-
-
-
-
-
-
-***
-
-### class
-
-
-
-```php
-private string $class
-```
-
-
-
-
-
-
-***
-
-### method
-
-
-
-```php
-private string $method
-```
-
-
-
-
-
-
-***
 
 ## Methods
 

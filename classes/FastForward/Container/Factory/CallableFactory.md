@@ -17,23 +17,6 @@ This class allows dynamic resolution of services using the container context.
 
 
 
-## Properties
-
-
-### callable
-
-
-
-```php
-private \Closure $callable
-```
-
-
-
-
-
-
-***
 
 ## Methods
 
@@ -90,38 +73,6 @@ public __invoke(\Psr\Container\ContainerInterface $container): mixed
 **Return Value:**
 
 the constructed service instance
-
-
-
-
-***
-
-### getArguments
-
-Retrieves the arguments for the callable from the container.
-
-```php
-private getArguments(\Psr\Container\ContainerInterface $container, \ReflectionFunction $function): array
-```
-
-
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$container` | **\Psr\Container\ContainerInterface** | the PSR-11 container for dependency resolution |
-| `$function` | **\ReflectionFunction** | the reflection function of the callable |
-
-
-**Return Value:**
-
-the resolved arguments for the callable
 
 
 

@@ -24,53 +24,6 @@ allowing for delegation or decoration of service resolution. If omitted, the con
 
 
 
-## Properties
-
-
-### serviceProvider
-
-The service provider supplying factories and extensions for service construction.
-
-```php
-private \Interop\Container\ServiceProviderInterface $serviceProvider
-```
-
-
-
-
-
-
-***
-
-### wrapperContainer
-
-The container instance used for service resolution and extension application.
-
-```php
-private \Psr\Container\ContainerInterface $wrapperContainer
-```
-
-This property MAY reference another container for delegation, or default to this container instance.
-
-
-
-
-***
-
-### cache
-
-Cache of resolved services keyed by their identifier or class name.
-
-```php
-private array&lt;string,mixed&gt; $cache
-```
-
-This array SHALL store already constructed services to enforce singleton-like behavior within the container scope.
-
-
-
-
-***
 
 ## Methods
 
@@ -171,47 +124,6 @@ the service instance associated with the identifier
 
 - [`NotFoundException`](./Exception/NotFoundException.md)
 <p>if service construction fails due to container errors</p>
-
-- [`ContainerException`](./Exception/ContainerException.md)
-
-
-
-***
-
-### applyServiceExtensions
-
-Applies service extensions to the constructed service instance.
-
-```php
-private applyServiceExtensions(string $id, string $class, mixed $service): void
-```
-
-This method SHALL inspect the set of extensions returned by the service provider,
-checking both the original service identifier and the concrete class name of the
-service instance. If a corresponding extension is found, it MUST be a callable and
-SHALL be invoked with the container and service instance as arguments.
-
-Extensions MAY be used to modify or enhance services after creation. Invalid extensions
-(non-callables) SHALL be ignored silently.
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$id` | **string** | the identifier of the resolved service |
-| `$class` | **string** | the fully qualified class name of the service |
-| `$service` | **mixed** | the service instance to apply extensions to |
-
-
-
-
-**Throws:**
-<p>if an extension callable fails during execution</p>
 
 - [`ContainerException`](./Exception/ContainerException.md)
 

@@ -18,38 +18,6 @@ This factory is suitable for services that do not require container-based depend
 
 
 
-## Properties
-
-
-### class
-
-
-
-```php
-private string $class
-```
-
-
-
-
-
-
-***
-
-### arguments
-
-
-
-```php
-private array&lt;int,mixed&gt; $arguments
-```
-
-
-
-
-
-
-***
 
 ## Methods
 

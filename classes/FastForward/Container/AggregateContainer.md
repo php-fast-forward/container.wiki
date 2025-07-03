@@ -20,38 +20,6 @@ It caches resolved entries to prevent redundant calls to delegated containers.
 |:---------|:-----------|:-----|:------|
 |`ALIAS`|public|string|&#039;container&#039;|
 
-## Properties
-
-
-### containers
-
-
-
-```php
-private \FastForward\Container\ContainerInterface[] $containers
-```
-
-
-
-
-
-
-***
-
-### resolved
-
-
-
-```php
-private array&lt;string,mixed&gt; $resolved
-```
-
-
-
-
-
-
-***
 
 ## Methods
 
@@ -207,37 +175,6 @@ the resolved entry
 <p>if the container cannot resolve the entry</p>
 
 - [`ContainerExceptionInterface`](../../Psr/Container/ContainerExceptionInterface.md)
-
-
-
-***
-
-### isResolvedByContainer
-
-Determines whether the identifier has already been resolved by this container.
-
-```php
-private isResolvedByContainer(string $id): bool
-```
-
-This method is used internally to avoid unnecessary delegation to sub-containers.
-
-
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$id` | **string** | the identifier to check |
-
-
-**Return Value:**
-
-true if the identifier is already resolved, false otherwise
-
 
 
 

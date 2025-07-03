@@ -17,38 +17,6 @@ When invoked, it SHALL delegate resolution to the aliased service identifier.
 
 
 
-## Properties
-
-
-### alias
-
-
-
-```php
-private string $alias
-```
-
-
-
-
-
-
-***
-
-### aliases
-
-
-
-```php
-private static array&lt;string,self&gt; $aliases
-```
-
-
-
-* This property is **static**.
-
-
-***
 
 ## Methods
 

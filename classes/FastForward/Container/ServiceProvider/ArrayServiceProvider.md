@@ -19,38 +19,6 @@ values are callables. Extensions MUST also follow the same format.
 
 
 
-## Properties
-
-
-### factories
-
-
-
-```php
-private array&lt;string,callable&gt; $factories
-```
-
-
-
-
-
-
-***
-
-### extensions
-
-
-
-```php
-private array&lt;string,callable&gt; $extensions
-```
-
-
-
-
-
-
-***
 
 ## Methods
 

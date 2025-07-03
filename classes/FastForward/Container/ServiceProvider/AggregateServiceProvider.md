@@ -15,23 +15,6 @@ Factories and extensions returned by this class are merged in registration order
 
 
 
-## Properties
-
-
-### serviceProviders
-
-
-
-```php
-private \Interop\Container\ServiceProviderInterface[] $serviceProviders
-```
-
-
-
-
-
-
-***
 
 ## Methods
 

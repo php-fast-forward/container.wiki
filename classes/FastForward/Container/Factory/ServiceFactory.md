@@ -19,23 +19,6 @@ This ensures immutability and predictable resolution.
 
 
 
-## Properties
-
-
-### service
-
-
-
-```php
-private mixed $service
-```
-
-
-
-
-
-
-***
 
 ## Methods
 

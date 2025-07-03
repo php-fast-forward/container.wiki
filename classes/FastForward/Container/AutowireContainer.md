@@ -19,23 +19,6 @@ via autowiring is required alongside explicitly registered services.
 
 
 
-## Properties
-
-
-### container
-
-
-
-```php
-private \Psr\Container\ContainerInterface $container
-```
-
-
-
-
-
-
-***
 
 ## Methods
 
