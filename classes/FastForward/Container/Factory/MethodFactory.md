@@ -1,6 +1,3 @@
-***
-
-# MethodFactory
 
 A factory that invokes a specified method on a class using reflection and the PSR-11 container.
 
@@ -11,17 +8,15 @@ If the method is not public, a RuntimeException SHALL be thrown.
 
 Arguments MAY be resolved from the container if passed as service identifiers.
 
+***
+
 * Full name: `\FastForward\Container\Factory\MethodFactory`
 * This class is marked as **final** and can't be subclassed
 * This class implements:
-[`\FastForward\Container\Factory\FactoryInterface`](./FactoryInterface.md)
+  [`\FastForward\Container\Factory\FactoryInterface`](./FactoryInterface)
 * This class is a **Final class**
 
-
-
-
 ## Methods
-
 
 ### __construct
 
@@ -31,24 +26,13 @@ Constructs the MethodFactory.
 public __construct(string $class, string $method, mixed $arguments): mixed
 ```
 
-
-
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$class` | **string** | the class name or container service ID on which the method is called |
-| `$method` | **string** | the name of the method to invoke |
-| `$arguments` | **mixed** | Optional arguments to pass to the method. |
-
-
-
-
+| Parameter    | Type       | Description                                                          |
+|--------------|------------|----------------------------------------------------------------------|
+| `$class`     | **string** | the class name or container service ID on which the method is called |
+| `$method`    | **string** | the name of the method to invoke                                     |
+| `$arguments` | **mixed**  | Optional arguments to pass to the method.                            |
 
 ***
 
@@ -64,36 +48,21 @@ Arguments MAY be resolved from the container if passed as string identifiers and
 Static methods are invoked without instantiating the class. If the method is not public,
 this method MUST throw a RuntimeException.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type                                  | Description                                           |
+|--------------|---------------------------------------|-------------------------------------------------------|
 | `$container` | **\Psr\Container\ContainerInterface** | The container used to resolve the class and arguments |
-
 
 **Return Value:**
 
 The result of invoking the method
 
-
-
 **Throws:**
-<p>If the method does not exist</p>
 
-- [`ReflectionException`](../../../ReflectionException.md)
-<p>If the method is not public</p>
-
-- [`RuntimeException`](../Exception/RuntimeException.md)
-
-
+If the method does not exist
+- [`ReflectionException`](../../../ReflectionException)
+If the method is not public
+- [`RuntimeException`](../Exception/RuntimeException)
 
 ***
-
-
-***
-> Automatically generated on 2025-07-03

@@ -1,6 +1,3 @@
-***
-
-# InvokableFactory
 
 Factory responsible for instantiating a class with constructor arguments.
 
@@ -10,17 +7,15 @@ and optionally injected with fixed arguments.
 It SHALL invoke the constructor directly using the spread operator and provided arguments.
 This factory is suitable for services that do not require container-based dependency injection.
 
+***
+
 * Full name: `\FastForward\Container\Factory\InvokableFactory`
 * This class is marked as **final** and can't be subclassed
 * This class implements:
-[`\FastForward\Container\Factory\FactoryInterface`](./FactoryInterface.md)
+  [`\FastForward\Container\Factory\FactoryInterface`](./FactoryInterface)
 * This class is a **Final class**
 
-
-
-
 ## Methods
-
 
 ### __construct
 
@@ -34,21 +29,12 @@ This constructor MUST receive a valid, instantiable class name. Any variadic arg
 provided SHALL be passed to the class constructor during instantiation. If an argument
 is a string and matches a service ID in the container, it SHALL be resolved from the container.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$class` | **string** | the fully qualified class name to be instantiated |
-| `$arguments` | **mixed** | A variadic list of constructor arguments. |
-
-
-
-
+| Parameter    | Type       | Description                                       |
+|--------------|------------|---------------------------------------------------|
+| `$class`     | **string** | the fully qualified class name to be instantiated |
+| `$arguments` | **mixed**  | A variadic list of constructor arguments.         |
 
 ***
 
@@ -66,36 +52,21 @@ SHALL be replaced with the corresponding container-resolved services.
 It MUST return a new instance of the class with the resolved arguments.
 This method SHALL be invoked by the container when the service is requested.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type                                  | Description                                           |
+|--------------|---------------------------------------|-------------------------------------------------------|
 | `$container` | **\Psr\Container\ContainerInterface** | The PSR-11 compliant container providing dependencies |
-
 
 **Return Value:**
 
 The created service instance
 
-
-
 **Throws:**
-<p>thrown if an error occurs during service instantiation</p>
 
-- [`ContainerExceptionInterface`](../../../Psr/Container/ContainerExceptionInterface.md)
-<p>thrown if a required service ID is not found in the container</p>
-
-- [`NotFoundExceptionInterface`](../../../Psr/Container/NotFoundExceptionInterface.md)
-
-
+thrown if an error occurs during service instantiation
+- [`ContainerExceptionInterface`](../../../Psr/Container/ContainerExceptionInterface)
+thrown if a required service ID is not found in the container
+- [`NotFoundExceptionInterface`](../../../Psr/Container/NotFoundExceptionInterface)
 
 ***
-
-
-***
-> Automatically generated on 2025-07-03

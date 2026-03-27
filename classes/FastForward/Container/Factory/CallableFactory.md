@@ -1,6 +1,3 @@
-***
-
-# CallableFactory
 
 A factory that wraps a user-provided callable and executes it when invoked.
 
@@ -9,17 +6,15 @@ This factory SHALL be used when the construction logic must be fully delegated t
 
 This class allows dynamic resolution of services using the container context.
 
+***
+
 * Full name: `\FastForward\Container\Factory\CallableFactory`
 * This class is marked as **final** and can't be subclassed
 * This class implements:
-[`\FastForward\Container\Factory\FactoryInterface`](./FactoryInterface.md)
+  [`\FastForward\Container\Factory\FactoryInterface`](./FactoryInterface)
 * This class is a **Final class**
 
-
-
-
 ## Methods
-
 
 ### __construct
 
@@ -29,22 +24,11 @@ Constructs a CallableFactory instance.
 public __construct(callable $callable): mixed
 ```
 
-
-
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter   | Type         | Description                                                        |
+|-------------|--------------|--------------------------------------------------------------------|
 | `$callable` | **callable** | a callable that returns a service instance and accepts a container |
-
-
-
-
 
 ***
 
@@ -56,29 +40,14 @@ Invokes the factory to create a service.
 public __invoke(\Psr\Container\ContainerInterface $container): mixed
 ```
 
-
-
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type                                  | Description                                    |
+|--------------|---------------------------------------|------------------------------------------------|
 | `$container` | **\Psr\Container\ContainerInterface** | the PSR-11 container for dependency resolution |
-
 
 **Return Value:**
 
 the constructed service instance
 
-
-
-
 ***
-
-
-***
-> Automatically generated on 2025-07-03

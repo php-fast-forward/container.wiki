@@ -1,6 +1,3 @@
-***
-
-# AggregateContainer
 
 Aggregates multiple PSR-11 containers and delegates resolution requests among them.
 
@@ -9,20 +6,19 @@ NotFoundException when a requested service cannot be found in any delegated cont
 
 It caches resolved entries to prevent redundant calls to delegated containers.
 
+***
+
 * Full name: `\FastForward\Container\AggregateContainer`
 * This class implements:
-[`\FastForward\Container\ContainerInterface`](./ContainerInterface.md)
-
+  [`\FastForward\Container\ContainerInterface`](./ContainerInterface)
 
 ## Constants
 
-| Constant | Visibility | Type | Value |
-|:---------|:-----------|:-----|:------|
-|`ALIAS`|public|string|&#039;container&#039;|
-
+| Constant | Visibility | Type   | Value       |
+|----------|------------|--------|-------------|
+| `ALIAS`  | public     | string | 'container' |
 
 ## Methods
-
 
 ### __construct
 
@@ -35,20 +31,11 @@ public __construct(\Psr\Container\ContainerInterface $containers): mixed
 The constructor SHALL bind itself to common aliases, including the class name
 and the PSR-11 interface, to simplify resolution of the container itself.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter     | Type                                  | Description                                         |
+|---------------|---------------------------------------|-----------------------------------------------------|
 | `$containers` | **\Psr\Container\ContainerInterface** | One or more container implementations to aggregate. |
-
-
-
-
 
 ***
 
@@ -62,20 +49,11 @@ public append(\Psr\Container\ContainerInterface $container): void
 
 This method MAY be used to dynamically expand the resolution pool.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type                                  | Description             |
+|--------------|---------------------------------------|-------------------------|
 | `$container` | **\Psr\Container\ContainerInterface** | the container to append |
-
-
-
-
 
 ***
 
@@ -89,20 +67,11 @@ public prepend(\Psr\Container\ContainerInterface $container): void
 
 This method MAY be used to prioritize a container during resolution.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type                                  | Description              |
+|--------------|---------------------------------------|--------------------------|
 | `$container` | **\Psr\Container\ContainerInterface** | the container to prepend |
-
-
-
-
 
 ***
 
@@ -117,24 +86,15 @@ public has(string $id): bool
 This method SHALL return true if the identifier is pre-resolved or can be located
 in any of the aggregated containers.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$id` | **string** | the identifier of the entry to look for |
-
+| Parameter | Type       | Description                             |
+|-----------|------------|-----------------------------------------|
+| `$id`     | **string** | the identifier of the entry to look for |
 
 **Return Value:**
 
 true if the entry exists, false otherwise
-
-
-
 
 ***
 
@@ -150,36 +110,21 @@ This method SHALL resolve from its internal cache first, and otherwise iterate
 through the aggregated containers to resolve the entry. It MUST throw a
 NotFoundException if the identifier cannot be resolved.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$id` | **string** | the identifier of the entry to retrieve |
-
+| Parameter | Type       | Description                             |
+|-----------|------------|-----------------------------------------|
+| `$id`     | **string** | the identifier of the entry to retrieve |
 
 **Return Value:**
 
 the resolved entry
 
-
-
 **Throws:**
-<p>if the identifier cannot be found in any aggregated container</p>
 
-- [`NotFoundException`](./Exception/NotFoundException.md)
-<p>if the container cannot resolve the entry</p>
-
-- [`ContainerExceptionInterface`](../../Psr/Container/ContainerExceptionInterface.md)
-
-
+if the identifier cannot be found in any aggregated container
+- [`NotFoundException`](./Exception/NotFoundException)
+if the container cannot resolve the entry
+- [`ContainerExceptionInterface`](../../Psr/Container/ContainerExceptionInterface)
 
 ***
-
-
-***
-> Automatically generated on 2025-07-03

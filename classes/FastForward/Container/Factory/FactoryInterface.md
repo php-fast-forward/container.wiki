@@ -1,6 +1,3 @@
-***
-
-# FactoryInterface
 
 Defines a contract for service factories that rely on a PSR-11 container for instantiation.
 
@@ -9,12 +6,11 @@ the fully constructed service instance.
 
 This interface is commonly used in container-based systems to register factories dynamically.
 
+***
+
 * Full name: `\FastForward\Container\Factory\FactoryInterface`
 
-
-
 ## Methods
-
 
 ### __invoke
 
@@ -27,27 +23,14 @@ public __invoke(\Psr\Container\ContainerInterface $container): mixed
 Implementations MUST resolve all necessary dependencies from the container
 and return a fully constructed instance.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type                                  | Description                                           |
+|--------------|---------------------------------------|-------------------------------------------------------|
 | `$container` | **\Psr\Container\ContainerInterface** | the PSR-11 compliant container providing dependencies |
-
 
 **Return Value:**
 
 the created service instance
 
-
-
-
 ***
-
-
-***
-> Automatically generated on 2025-07-03

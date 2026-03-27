@@ -1,6 +1,3 @@
-***
-
-# ContainerInterface
 
 Extends the PSR-11 ContainerInterface to provide a consistent, domain-specific container interface
 for the FastForward ecosystem.
@@ -16,11 +13,8 @@ Implementations of this interface MUST adhere to the behavior defined by PSR-11,
 This abstraction MAY be extended in the future to incorporate additional container-related functionality
 specific to the FastForward framework, without violating PSR-11 compatibility.
 
-* Full name: `\FastForward\Container\ContainerInterface`
-* Parent interfaces: [`ContainerInterface`](../../Psr/Container/ContainerInterface.md)
-
-
-
-
 ***
-> Automatically generated on 2025-07-03
+
+* Full name: `\FastForward\Container\ContainerInterface`
+* Parent interfaces:
+  `ContainerInterface`

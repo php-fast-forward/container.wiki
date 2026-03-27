@@ -1,6 +1,3 @@
-***
-
-# AggregateServiceProvider
 
 Aggregates multiple service providers into a single provider.
 
@@ -9,15 +6,13 @@ from several ServiceProviderInterface implementations.
 
 Factories and extensions returned by this class are merged in registration order.
 
+***
+
 * Full name: `\FastForward\Container\ServiceProvider\AggregateServiceProvider`
 * This class implements:
-[`\Interop\Container\ServiceProviderInterface`](../../../Interop/Container/ServiceProviderInterface.md)
-
-
-
+  `ServiceProviderInterface`
 
 ## Methods
-
 
 ### __construct
 
@@ -27,22 +22,11 @@ Constructs the AggregateServiceProvider.
 public __construct(\Interop\Container\ServiceProviderInterface $serviceProviders): mixed
 ```
 
-
-
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter           | Type                                            | Description                                 |
+|---------------------|-------------------------------------------------|---------------------------------------------|
 | `$serviceProviders` | **\Interop\Container\ServiceProviderInterface** | One or more service providers to aggregate. |
-
-
-
-
 
 ***
 
@@ -51,24 +35,15 @@ public __construct(\Interop\Container\ServiceProviderInterface $serviceProviders
 Retrieves all service factories from aggregated providers.
 
 ```php
-public getFactories(): array&lt;string,callable&gt;
+public getFactories(): array<string,callable>
 ```
 
 This method merges the factories from each service provider into a single array.
 The factory for this class itself is added under the key of its class name.
 
-
-
-
-
-
-
 **Return Value:**
 
 an associative array of service factories
-
-
-
 
 ***
 
@@ -77,33 +52,19 @@ an associative array of service factories
 Retrieves all service extensions from aggregated providers.
 
 ```php
-public getExtensions(): array&lt;string,callable&gt;
+public getExtensions(): array<string,callable>
 ```
 
 This method merges extensions from each provider. If multiple extensions exist for
 the same service ID, they are composed in the order they are added using nested closures.
 
-
-
-
-
-
-
 **Return Value:**
 
 an associative array of service extensions
 
-
-
 **Throws:**
-<p>if any extension is not callable</p>
 
-- [`RuntimeException`](../../../RuntimeException.md)
-
-
+if any extension is not callable
+- [`RuntimeException`](../../../RuntimeException)
 
 ***
-
-
-***
-> Automatically generated on 2025-07-03

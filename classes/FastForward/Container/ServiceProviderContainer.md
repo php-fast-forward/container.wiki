@@ -1,6 +1,3 @@
-***
-
-# ServiceProviderContainer
 
 Implements a PSR-11 compliant dependency injection container using a container-interop/service-provider.
 
@@ -16,44 +13,33 @@ enhance services after construction, based on the service identifier or its conc
 If an optional wrapper container is provided, it SHALL be passed to service factories and extensions,
 allowing for delegation or decoration of service resolution. If omitted, the container defaults to itself.
 
+***
+
 * Full name: `\FastForward\Container\ServiceProviderContainer`
 * This class is marked as **final** and can't be subclassed
 * This class implements:
-[`\FastForward\Container\ContainerInterface`](./ContainerInterface.md)
+  [`\FastForward\Container\ContainerInterface`](./ContainerInterface)
 * This class is a **Final class**
 
-
-
-
 ## Methods
-
 
 ### __construct
 
 Constructs a new ServiceProviderContainer instance.
 
 ```php
-public __construct(\Interop\Container\ServiceProviderInterface $serviceProvider, null|\Psr\Container\ContainerInterface $wrapperContainer = null): mixed
+public __construct(\Interop\Container\ServiceProviderInterface $serviceProvider, \Psr\Container\ContainerInterface|null $wrapperContainer = null): mixed
 ```
 
 This constructor SHALL initialize the container with a service provider and an optional delegating container.
 If no wrapper container is provided, the container SHALL delegate to itself.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$serviceProvider` | **\Interop\Container\ServiceProviderInterface** | the service provider supplying factories and extensions |
-| `$wrapperContainer` | **null&#124;\Psr\Container\ContainerInterface** | An optional container for delegation. Defaults to self. |
-
-
-
-
+| Parameter           | Type                                            | Description                                             |
+|---------------------|-------------------------------------------------|---------------------------------------------------------|
+| `$serviceProvider`  | **\Interop\Container\ServiceProviderInterface** | the service provider supplying factories and extensions |
+| `$wrapperContainer` | **\Psr\Container\ContainerInterface\|null**     | An optional container for delegation. Defaults to self. |
 
 ***
 
@@ -67,24 +53,15 @@ public has(string $id): bool
 
 This method MUST return true if the entry exists in the cache or factories, false otherwise.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$id` | **string** | identifier of the entry to look for |
-
+| Parameter | Type       | Description                         |
+|-----------|------------|-------------------------------------|
+| `$id`     | **string** | identifier of the entry to look for |
 
 **Return Value:**
 
 true if the entry exists, false otherwise
-
-
-
 
 ***
 
@@ -101,36 +78,21 @@ the service using the factory provided by the service provider.
 
 If the service has a corresponding extension, it SHALL be applied post-construction.
 
-
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$id` | **string** | the identifier of the service to retrieve |
-
+| Parameter | Type       | Description                               |
+|-----------|------------|-------------------------------------------|
+| `$id`     | **string** | the identifier of the service to retrieve |
 
 **Return Value:**
 
 the service instance associated with the identifier
 
-
-
 **Throws:**
-<p>if no factory exists for the given identifier</p>
 
-- [`NotFoundException`](./Exception/NotFoundException.md)
-<p>if service construction fails due to container errors</p>
-
-- [`ContainerException`](./Exception/ContainerException.md)
-
-
+if no factory exists for the given identifier
+- [`NotFoundException`](./Exception/NotFoundException)
+if service construction fails due to container errors
+- [`ContainerException`](./Exception/ContainerException)
 
 ***
-
-
-***
-> Automatically generated on 2025-07-03

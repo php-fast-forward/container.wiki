@@ -1,19 +1,17 @@
-***
-
-# RuntimeException
 
 Exception type used to represent runtime errors specific to the container context.
 
 This class MUST be thrown when an error occurs due to invalid runtime behavior
 such as misconfigured extensions or illegal method accessibility.
 
+***
+
 * Full name: `\FastForward\Container\Exception\RuntimeException`
-* Parent class: [`RuntimeException`](../../../RuntimeException.md)
+* Parent class: [`RuntimeException`](../../../RuntimeException)
 * This class is marked as **final** and can't be subclassed
 * This class is a **Final class**
 
 ## Methods
-
 
 ### forNonCallableExtension
 
@@ -27,24 +25,16 @@ This method MUST be used when a value intended to act as a service extension
 is not callable, violating the expected contract of container extensions.
 
 * This method is **static**.
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter  | Type       | Description                                              |
+|------------|------------|----------------------------------------------------------|
 | `$service` | **string** | the identifier of the service with the invalid extension |
-| `$given` | **string** | the type or class name of the invalid value |
-
+| `$given`   | **string** | the type or class name of the invalid value              |
 
 **Return Value:**
 
 a RuntimeException instance with a descriptive message
-
-
-
 
 ***
 
@@ -60,24 +50,16 @@ This method SHOULD be used when trying to invoke a method that is not declared p
 thereby violating service visibility requirements.
 
 * This method is **static**.
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$class` | **string** | the fully qualified class name |
+| Parameter | Type       | Description                                            |
+|-----------|------------|--------------------------------------------------------|
+| `$class`  | **string** | the fully qualified class name                         |
 | `$method` | **string** | the name of the method that is not publicly accessible |
-
 
 **Return Value:**
 
 a RuntimeException indicating the method MUST be public
-
-
-
 
 ***
 
@@ -93,26 +75,14 @@ This method MUST be used when a parameter expected to represent a class name
 or interface name does not satisfy this constraint.
 
 * This method is **static**.
-
-
-
-
 **Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type       | Description                                     |
+|--------------|------------|-------------------------------------------------|
 | `$parameter` | **string** | the name of the parameter with the invalid type |
-
 
 **Return Value:**
 
 a RuntimeException instance with a descriptive message
 
-
-
-
 ***
-
-
-***
-> Automatically generated on 2025-07-03
