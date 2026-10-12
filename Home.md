@@ -12,6 +12,7 @@ This is an automatically generated documentation for **Fast Forward PSR-11 Conta
 | [`AggregateContainer`](./classes/FastForward/Container/AggregateContainer)             | Aggregates multiple PSR-11 containers and delegates resolution requests among them.                                           |
 | [`AutowireContainer`](./classes/FastForward/Container/AutowireContainer)               | A composite container implementation that wraps another PSR-11 container and appends
 an internal PHP-DI autowiring container. |
+| [`ContainerFactory`](./classes/FastForward/Container/ContainerFactory)                 | Composes a fresh aggregate and autowiring container from explicit initializers.                                               |
 | [`ServiceProviderContainer`](./classes/FastForward/Container/ServiceProviderContainer) | Implements a PSR-11 compliant dependency injection container using a container-interop/service-provider.                      |
 
 #### Interfaces

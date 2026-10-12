@@ -51,7 +51,8 @@ Determines if the container can return an entry for the given identifier.
 public has(string $id): bool
 ```
 
-This method MUST return true if the entry exists in the cache or factories, false otherwise.
+This method MUST return true for cached entries, callable factories, or callable ID-based extensions.
+It SHALL NOT execute factories or extensions to discover an entry.
 
 **Parameters:**
 
@@ -62,6 +63,11 @@ This method MUST return true if the entry exists in the cache or factories, fals
 **Return Value:**
 
 true if the entry exists, false otherwise
+
+**Throws:**
+
+if provider metadata cannot be read
+- [`ContainerException`](./Exception/ContainerException)
 
 ***
 
@@ -76,7 +82,8 @@ public get(string $id): mixed
 This method SHALL return a cached instance if available, otherwise it resolves
 the service using the factory provided by the service provider.
 
-If the service has a corresponding extension, it SHALL be applied post-construction.
+Extensions SHALL receive the previous value and may replace it. Without a factory,
+an ID-based extension receives null. The final value SHALL be cached, including null.
 
 **Parameters:**
 
@@ -90,9 +97,9 @@ the service instance associated with the identifier
 
 **Throws:**
 
-if no factory exists for the given identifier
+if neither a callable factory nor an ID-based extension exists
 - [`NotFoundException`](./Exception/NotFoundException)
-if service construction fails due to container errors
+if factory or extension resolution fails
 - [`ContainerException`](./Exception/ContainerException)
 
 ***

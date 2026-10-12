@@ -1,8 +1,8 @@
 
 Creates and assembles a fully composed container instance.
 
-This factory function is responsible for composing a container from a list of initializers,
-which MAY include:
+This convenience function delegates composition to ContainerFactory::create().
+Accepted initializers include:
 - PSR-11 container instances
 - Service providers implementing ServiceProviderInterface
 - Configuration instances implementing ConfigInterface
@@ -10,7 +10,8 @@ which MAY include:
 
 If a ConfigContainer is included, it SHALL attempt to resolve additional nested container
 definitions from its configuration using the key `${alias}.${ContainerInterface::class}`.
-Any invalid initializers MUST result in an InvalidArgumentException being thrown.
+Unknown initializer classes and unsupported constructed objects MUST result in
+an InvalidArgumentException being thrown.
 
 The final container returned is an AutowireContainer that wraps an
 AggregateContainer composed of all resolved sources.
@@ -18,7 +19,7 @@ AggregateContainer composed of all resolved sources.
 ***
 
 * Full name: `container`
-* Defined in: `src/functions.php`
+* Defined in: `functions.php`
 
 ## Parameters
 
