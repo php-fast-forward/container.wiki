@@ -44,13 +44,13 @@ for the FastForward ecosystem. |
 
 #### Classes
 
-| Class                                                                          | Description                                                                                     |
-|--------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
-| [`AliasFactory`](./classes/FastForward/Container/Factory/AliasFactory)         | A factory that resolves an alias to another service within a PSR-11 container.                  |
-| [`CallableFactory`](./classes/FastForward/Container/Factory/CallableFactory)   | A factory that wraps a user-provided callable and executes it when invoked.                     |
-| [`InvokableFactory`](./classes/FastForward/Container/Factory/InvokableFactory) | Factory responsible for instantiating a class with constructor arguments.                       |
-| [`MethodFactory`](./classes/FastForward/Container/Factory/MethodFactory)       | A factory that invokes a specified method on a class using reflection and the PSR-11 container. |
-| [`ServiceFactory`](./classes/FastForward/Container/Factory/ServiceFactory)     | This factory wraps a predefined service instance and returns it directly upon invocation.       |
+| Class                                                                          | Description                                                                               |
+|--------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| [`AliasFactory`](./classes/FastForward/Container/Factory/AliasFactory)         | A factory that resolves an alias to another service within a PSR-11 container.            |
+| [`CallableFactory`](./classes/FastForward/Container/Factory/CallableFactory)   | A factory that wraps a user-provided callable and executes it when invoked.               |
+| [`InvokableFactory`](./classes/FastForward/Container/Factory/InvokableFactory) | Factory responsible for instantiating a class with constructor arguments.                 |
+| [`MethodFactory`](./classes/FastForward/Container/Factory/MethodFactory)       | A factory that invokes a public method on a class or a container-provided object.         |
+| [`ServiceFactory`](./classes/FastForward/Container/Factory/ServiceFactory)     | This factory wraps a predefined service instance and returns it directly upon invocation. |
 
 #### Interfaces
 

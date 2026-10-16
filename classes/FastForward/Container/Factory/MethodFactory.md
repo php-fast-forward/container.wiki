@@ -1,5 +1,5 @@
 
-A factory that invokes a specified method on a class using reflection and the PSR-11 container.
+A factory that invokes a public method on a class or a container-provided object.
 
 This factory MUST be used when service creation requires calling a non-constructor method,
 and supports both static and instance methods.
@@ -45,8 +45,10 @@ public __invoke(\Psr\Container\ContainerInterface $container): mixed
 ```
 
 Arguments MAY be resolved from the container if passed as string identifiers and found.
-Static methods are invoked without instantiating the class. If the method is not public,
-this method MUST throw a RuntimeException.
+Public static class methods are invoked without resolving an instance. Instance targets
+are retrieved by class name or service ID and reflected using the resolved object.
+Direct construction is permitted only when has() reports a class-name entry as absent.
+Failures resolving registered targets propagate, including missing nested dependencies.
 
 **Parameters:**
 
@@ -64,5 +66,7 @@ If the method does not exist
 - [`ReflectionException`](../../../ReflectionException)
 If the method is not public
 - [`RuntimeException`](../Exception/RuntimeException)
+if a non-class service ID is absent
+- [`NotFoundExceptionInterface`](../../../Psr/Container/NotFoundExceptionInterface)
 
 ***
