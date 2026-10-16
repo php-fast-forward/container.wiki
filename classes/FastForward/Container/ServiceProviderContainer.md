@@ -99,7 +99,7 @@ the service instance associated with the identifier
 
 if neither a callable factory nor an ID-based extension exists
 - [`NotFoundException`](./Exception/NotFoundException)
-if factory or extension resolution fails
+if factory or extension resolution fails or a dependency cycle exists
 - [`ContainerException`](./Exception/ContainerException)
 
 ***
