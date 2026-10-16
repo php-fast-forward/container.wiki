@@ -108,7 +108,8 @@ public get(string $id): mixed
 
 This method SHALL resolve from its internal cache first, and otherwise iterate
 through the aggregated containers to resolve the entry. It MUST throw a
-NotFoundException if the identifier cannot be resolved.
+NotFoundException if the identifier is absent. If all candidates fail, the first
+delegated construction exception SHALL be retained instead.
 
 **Parameters:**
 

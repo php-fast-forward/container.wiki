@@ -7,14 +7,13 @@ This is an automatically generated documentation for **Fast Forward PSR-11 Conta
 
 #### Classes
 
-| Class                                                                                  | Description                                                                                                                   |
-|----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| [`AggregateContainer`](./classes/FastForward/Container/AggregateContainer)             | Aggregates multiple PSR-11 containers and delegates resolution requests among them.                                           |
-| [`AutowireContainer`](./classes/FastForward/Container/AutowireContainer)               | A composite container implementation that wraps another PSR-11 container and appends
-an internal PHP-DI autowiring container. |
-| [`ContainerBuilder`](./classes/FastForward/Container/ContainerBuilder)                 | Registers ordered initializers and builds independent container compositions.                                                 |
-| [`ContainerFactory`](./classes/FastForward/Container/ContainerFactory)                 | Composes a fresh container through the incremental ContainerBuilder API.                                                      |
-| [`ServiceProviderContainer`](./classes/FastForward/Container/ServiceProviderContainer) | Implements a PSR-11 compliant dependency injection container using a container-interop/service-provider.                      |
+| Class                                                                                  | Description                                                                                              |
+|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| [`AggregateContainer`](./classes/FastForward/Container/AggregateContainer)             | Aggregates multiple PSR-11 containers and delegates resolution requests among them.                      |
+| [`AutowireContainer`](./classes/FastForward/Container/AutowireContainer)               | Resolves services through an optional delegate and native constructor autowiring.                        |
+| [`ContainerBuilder`](./classes/FastForward/Container/ContainerBuilder)                 | Registers ordered initializers and builds independent container compositions.                            |
+| [`ContainerFactory`](./classes/FastForward/Container/ContainerFactory)                 | Composes a fresh container through the incremental ContainerBuilder API.                                 |
+| [`ServiceProviderContainer`](./classes/FastForward/Container/ServiceProviderContainer) | Implements a PSR-11 compliant dependency injection container using a container-interop/service-provider. |
 
 #### Interfaces
 
@@ -35,6 +34,7 @@ for the FastForward ecosystem. |
 
 | Class                                                                                            | Description                                                                                                      |
 |--------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| [`AutowiringException`](./classes/FastForward/Container/Exception/AutowiringException)           | Signals a constructor dependency graph that cannot be inferred.                                                  |
 | [`ContainerException`](./classes/FastForward/Container/Exception/ContainerException)             | Exception type for container-related errors while resolving services.                                            |
 | [`InvalidArgumentException`](./classes/FastForward/Container/Exception/InvalidArgumentException) | Exception thrown when an invalid or unsupported argument is passed to a function or method within the container. |
 | [`NotFoundException`](./classes/FastForward/Container/Exception/NotFoundException)               | Exception thrown when a requested service identifier is not found in the container.                              |

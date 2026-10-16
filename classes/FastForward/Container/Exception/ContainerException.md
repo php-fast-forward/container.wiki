@@ -15,6 +15,27 @@ from a container that complies with PSR-11.
 
 ## Methods
 
+### forCircularDependency
+
+Creates an exception describing the active dependency cycle.
+
+```php
+public static forCircularDependency(list<string> $path): self
+```
+
+* This method is **static**.
+**Parameters:**
+
+| Parameter | Type             | Description                                           |
+|-----------|------------------|-------------------------------------------------------|
+| `$path`   | **list<string>** | the service identifiers, including the repeated entry |
+
+**Return Value:**
+
+an exception preserving the complete resolution path
+
+***
+
 ### forInvalidService
 
 Creates an exception for an invalid or unresolvable service identifier.
